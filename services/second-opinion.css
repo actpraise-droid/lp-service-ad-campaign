@@ -1,4 +1,8 @@
 /* Scope readability changes to this service page. */
+.second-opinion-page .mobile-consult-fixed.is-hidden {
+  visibility: hidden;
+}
+
 .second-opinion-page #diagnosis-options,
 .second-opinion-page #diagnosis-price {
   scroll-margin-top: 128px;

@@ -14,7 +14,7 @@ function trackEvent(eventName, details = {}) {
   window.dataLayer.push({ event: eventName, ...details });
 }
 
-const emailParts = ["actpra", "ise", "@gm", "ail.co", "m"];
+const emailParts = ["m.koma", "tsu", "@dosen", "-lab.co", ".jp"];
 const contactEmail = emailParts.join("");
 const contactSubject = encodeURIComponent("リフォーム会社向け広告・LP導線診断の相談");
 const contactBody = encodeURIComponent(
