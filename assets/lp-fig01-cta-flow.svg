@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1224" width="1000" height="1224">
+<title>LPの導線の図解：最初の画面、料金と事例の直後、ページの最後の3か所のボタンを、同じフォームへつなぐ</title>
+<style>.m{font-family:ui-monospace,Consolas,"Liberation Mono",monospace}.j{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}.hd{font-weight:700;font-size:32px;fill:#0e0e10}.dt{font-size:24px;fill:#55554f}</style>
+<rect width="1000" height="1224" fill="#ffffff"/>
+<rect x="40" y="40" width="600" height="226" fill="#ffffff" stroke="#0e0e10" stroke-width="2"/>
+<text class="m" x="68" y="84" font-size="22" fill="#55554f">01</text>
+<text class="j hd" x="68" y="128">最初の画面</text>
+<text class="j dt" x="68" y="168">自分向けのページだと分かる</text>
+<rect x="68" y="190" width="330" height="56" fill="#cdff00" stroke="#0e0e10" stroke-width="2"/>
+<text class="j" x="233" y="227" text-anchor="middle" font-size="25" font-weight="700" fill="#0e0e10">見積もりを依頼する</text>
+<path d="M398 218H760" fill="none" stroke="#0e0e10" stroke-width="2"/>
+<path d="M340 266v26" stroke="#0e0e10" stroke-width="2"/>
+<rect x="40" y="292" width="600" height="156" fill="#ffffff" stroke="#c9c9c2" stroke-width="1.5"/>
+<text class="m" x="68" y="336" font-size="22" fill="#55554f">02</text>
+<text class="j hd" x="68" y="380">悩みと解決の方法</text>
+<text class="j dt" x="68" y="420">困りごとが解決すると分かる</text>
+<path d="M340 448v26" stroke="#0e0e10" stroke-width="2"/>
+<rect x="40" y="474" width="600" height="226" fill="#ffffff" stroke="#0e0e10" stroke-width="2"/>
+<text class="m" x="68" y="518" font-size="22" fill="#55554f">03</text>
+<text class="j hd" x="68" y="562">事例と料金</text>
+<text class="j dt" x="68" y="602">信用できて、金額が分かる</text>
+<rect x="68" y="624" width="330" height="56" fill="#cdff00" stroke="#0e0e10" stroke-width="2"/>
+<text class="j" x="233" y="661" text-anchor="middle" font-size="25" font-weight="700" fill="#0e0e10">見積もりを依頼する</text>
+<path d="M398 652H760" fill="none" stroke="#0e0e10" stroke-width="2"/>
+<path d="M340 700v26" stroke="#0e0e10" stroke-width="2"/>
+<rect x="40" y="726" width="600" height="156" fill="#ffffff" stroke="#c9c9c2" stroke-width="1.5"/>
+<text class="m" x="68" y="770" font-size="22" fill="#55554f">04</text>
+<text class="j hd" x="68" y="814">進め方・よくある質問</text>
+<text class="j dt" x="68" y="854">頼んだ後の流れが分かる</text>
+<path d="M340 882v26" stroke="#0e0e10" stroke-width="2"/>
+<rect x="40" y="908" width="600" height="226" fill="#ffffff" stroke="#0e0e10" stroke-width="2"/>
+<text class="m" x="68" y="952" font-size="22" fill="#55554f">05</text>
+<text class="j hd" x="68" y="996">ページの最後</text>
+<text class="j dt" x="68" y="1036">迷いがなくなる</text>
+<rect x="68" y="1058" width="330" height="56" fill="#cdff00" stroke="#0e0e10" stroke-width="2"/>
+<text class="j" x="233" y="1095" text-anchor="middle" font-size="25" font-weight="700" fill="#0e0e10">見積もりを依頼する</text>
+<path d="M398 1086H760" fill="none" stroke="#0e0e10" stroke-width="2"/>
+<path d="M760 218V1086" fill="none" stroke="#0e0e10" stroke-width="2"/>
+<path d="M760 600h28" stroke="#0e0e10" stroke-width="2"/><path d="M788 592l16 8-16 8z" fill="#0e0e10"/>
+<rect x="804" y="500" width="160" height="200" fill="#0e0e10"/>
+<text class="j" x="884" y="580" text-anchor="middle" font-size="28" font-weight="700" fill="#cdff00">フォーム</text>
+<text class="j" x="884" y="622" text-anchor="middle" font-size="22" fill="#ffffff">行き先は</text>
+<text class="j" x="884" y="654" text-anchor="middle" font-size="22" fill="#ffffff">1つにそろえる</text>
+<text class="j dt" x="40" y="1186">ボタンは、訪問者の判断が1つ終わる所に置く</text>
+<text class="m" x="960" y="1186" text-anchor="end" font-size="20" fill="#55554f">dosen-lab.co.jp</text>
+</svg>
