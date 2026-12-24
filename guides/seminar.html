@@ -476,12 +476,57 @@
           <h3>会場開催で書くこと</h3>
           <p>住所、最寄り駅からの行き方、受付開始時刻、駐車場の有無、持ち物、途中入退室の可否を書きます。</p>
           <p>両方で開催する場合は、申込フォームで参加形式を選べるようにし、選んだ形式に合わせた案内メールを送ります。</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <caption>オンラインと会場で、案内に書くこと</caption>
+              <thead><tr><th scope="col">確かめること</th><th scope="col">オンライン</th><th scope="col">会場</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">場所・ツール</th><td>使うツールの名前</td><td>住所と、最寄り駅からの行き方</td></tr>
+                <tr><th scope="row">入り方</th><td>視聴URLの届け方と時期</td><td>受付開始時刻と持ち物</td></tr>
+                <tr><th scope="row">環境</th><td>カメラ・マイクが要るか</td><td>駐車場の有無</td></tr>
+                <tr><th scope="row">途中参加・欠席</th><td>見逃し配信の有無</td><td>途中入退室ができるか</td></tr>
+                <tr><th scope="row">当日の連絡先</th><td>つながらないときの連絡先</td><td>迷ったとき・遅れるときの連絡先</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section class="guide-section" data-added="20261111" id="sec-8">
           <h2>申込フォームと自動返信メールの設計</h2>
           <p class="guide-answer">フォームの項目は、当日の運営に必要なものだけに絞ります。氏名・メールアドレス・参加形式が基本で、会社名や電話番号は、必要な理由がある場合だけ追加します。</p>
           <p>申込直後に届く自動返信メールには、日時、参加方法（会場の地図、または視聴URLが届く時期）、キャンセルの方法、問い合わせ先を入れます。「申し込めたのか分からない」状態は、当日の欠席や重複申込につながります。開催の前日に確認の案内をもう一度送ると、参加し忘れを減らせます。</p>
+          <figure class="guide-flow">
+            <div class="guide-flow-single">
+              <p class="guide-flow-label">申込の直後（全員）</p>
+              <ol>
+              <li><strong>申込フォーム</strong><span>氏名、メールアドレス、参加形式</span></li>
+              <li><strong>完了画面</strong><span>申し込みを受け付けたこと、日時、このあと届く案内</span></li>
+              <li><strong>自動返信メール</strong><span>日時、参加方法、キャンセルの方法、問い合わせ先</span></li>
+              </ol>
+            </div>
+            <div class="guide-flow-cols is-two">
+            <div class="guide-flow-col">
+              <p class="guide-flow-label">会場で参加する人へ</p>
+              <ol>
+                <li><strong>参加方法の案内</strong><span>住所、行き方、受付開始時刻、持ち物</span></li>
+              </ol>
+            </div>
+            <div class="guide-flow-col">
+              <p class="guide-flow-label">オンラインで参加する人へ</p>
+              <ol>
+                <li><strong>参加方法の案内</strong><span>使うツール、視聴URLが届く時期、つながらないときの連絡先</span></li>
+              </ol>
+            </div>
+            </div>
+            <div class="guide-flow-single">
+              <p class="guide-flow-label">開催の前日から当日（全員）</p>
+              <ol>
+              <li><strong>前日</strong><span>日時と参加方法の案内を、もう一度送る</span></li>
+              <li><strong>当日</strong><span>受付、または視聴URLから参加</span></li>
+              </ol>
+            </div>
+            <figcaption>図解 — セミナーの申込から当日までの案内。会社名や電話番号は、運営に必要な場合だけ聞きます。</figcaption>
+          </figure>
         </section>
 
         <section class="guide-section" id="sec-9">
@@ -595,6 +640,7 @@
           <p>追加の費用が出る作業は、着手前に書面でお示しします。申込システムや決済サービスとの連携開発は請けていません。すでにお使いの申込ページへ進むボタンを置くところまでが範囲です。</p>
           <p>日時・会場・登壇者など、毎回変わる部分は1か所にまとめ、そこだけ差し替えれば次回も使える構成にします。差し替えは、改善運用（月額30,000円から）に含めるか、ご自身で編集できる形でお渡しするかを選べます。全面的な書き直しは個別見積です。申込数や参加率の保証はしていません。</p>
           <p>料金の詳しい条件は、<a href="../services/seminar-lp.html">セミナー・説明会LP制作のページ</a>と、<a href="../services/lp-production.html#price">LP制作の料金と範囲</a>に載せています。</p>
+          <p>他社の見積もりと比べるときは、<a class="guide-inline-link" href="lp-cost.html">LP制作の費用相場と、見積書で見る12項目</a>をご覧ください。</p>
         </section>
 
         <section class="guide-section" id="faq">
