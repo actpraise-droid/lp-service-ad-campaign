@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dosen-lab.co.jp/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dosen-lab.co.jp/privacy.html</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -17,12 +17,12 @@
   </url>
   <url>
     <loc>https://dosen-lab.co.jp/works.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dosen-lab.co.jp/services/lp-production.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://dosen-lab.co.jp/services/local-lp.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://dosen-lab.co.jp/guides/local.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -192,7 +192,7 @@
   </url>
   <url>
     <loc>https://dosen-lab.co.jp/guides/reform-lp.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -253,5 +253,20 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dosen-lab.co.jp/cases/kokokara.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dosen-lab.co.jp/cases/uenosono-shoji.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dosen-lab.co.jp/cases/mgap-reform.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

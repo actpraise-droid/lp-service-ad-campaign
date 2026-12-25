@@ -511,3 +511,6 @@
   .lp-compare-list dd { font-size: 12px; }
   .lp-form-assure { font-size: 12px; }
 }
+.lp-prefill-note{margin:-6px 0 0;font-size:13px;line-height:1.8}
+.lp-prefill-note[hidden]{display:none}
+.lp-prefill-note button{display:block;margin:0;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

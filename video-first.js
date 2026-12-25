@@ -27,6 +27,20 @@
     if(selected&&service!=='lp')lines.push('気になった見本：'+cases[selected].title+'「'+cases[selected].subtitle+'」');
     return lines.join('\n');
   }
+  // Hand the visitor's own choices to the LP form through this tab's session
+  // storage. Nothing is put in the URL or sent to analytics.
+  function savePrefill(){
+    const lines=[];
+    if(service==='both')lines.push('ご相談内容：'+services.both);
+    if(industries[industryField.value])lines.push('業種：'+industries[industryField.value]);
+    if(purposeField.value.trim())lines.push('制作したいもの・用途：'+purposeField.value.trim());
+    if(service!=='lp'&&materials[materialsField.value])lines.push('動画素材：'+materials[materialsField.value]);
+    if(service!=='lp'&&selected)lines.push('気になった見本：'+cases[selected].title+'「'+cases[selected].subtitle+'」');
+    try{
+      if(lines.length)sessionStorage.setItem('dosen_inquiry_prefill_v1',JSON.stringify({text:lines.join('\n'),savedAt:Date.now()}));
+      else sessionStorage.removeItem('dosen_inquiry_prefill_v1');
+    }catch(_){/* The form still opens, just empty. */}
+  }
   function updateContact(){
     const subject=services[service]+'の相談'+(industries[industryField.value]?'｜'+industries[industryField.value]:'')+(selected&&service!=='lp'?'｜'+cases[selected].title+'の見本について':'');
     document.getElementById('email-contact').href='mailto:m.komatsu@dosen-lab.co.jp?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(inquiryText());
@@ -99,6 +113,7 @@
     }
     if(control.tagName==='A'){
       const href=control.getAttribute('href')||'';
+      if(href==='services/lp-production.html#contact')savePrefill();
       const name=control.dataset.analyticsEvent||(href==='#contact'?'contact_click':null);
       if(name){
         // The email body can contain customer-entered information; keep it out of analytics.
