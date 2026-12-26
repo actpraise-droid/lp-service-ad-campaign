@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   const cases = {
+    pizza: {title:'飲食',subtitle:'薪窯ピザ'},
+    vanity: {title:'リフォーム',subtitle:'洗面室'},
+    shoes: {title:'商品・EC',subtitle:'ランニングシューズ'},
     cm: {title:'CM制作', subtitle:'上の園商事 リフォーム篇'},
     cafe: {title:'カフェ・飲食', subtitle:'朝を、ひと口。'},
     living: {title:'住まい・リフォーム', subtitle:'木と暮らす家。'},
@@ -54,7 +57,7 @@
   }
   function chooseService(value){if(!services[value])return;service=value;if(service==='lp')selected=null;updateContact();}
   function chooseIndustry(value){if(!industries[value])return;industryField.value=value;selected=null;updateContact();}
-  function selectConsult(key){if(!cases[key])return;selected=key;service='video';if(industries[key])industryField.value=key;updateContact();}
+  function selectConsult(key){if(!cases[key])return;selected=key;service='video';const sector=({pizza:'cafe',vanity:'living',shoes:'product'})[key]||key;if(industries[sector])industryField.value=sector;updateContact();}
   function openMedia(key,kind,trigger){
     const c=cases[key];if(!c)return;
     document.querySelector('#commercial video').pause();
@@ -139,7 +142,7 @@
   purposeField.addEventListener('input',updateContact);
   materialsField.addEventListener('change',updateContact);
   const example=new URLSearchParams(location.search).get('example');
-  if(location.hash==='#contact' && ['cm','cafe','living','product'].includes(example)) selectConsult(example);
+  if(location.hash==='#contact' && ['cm','cafe','living','product','pizza','vanity','shoes'].includes(example)) selectConsult(example);
   else updateContact();
 })();
 
