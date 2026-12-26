@@ -1,9 +1,10 @@
 (() => {
   'use strict';
   const cases = {
-    cafe: {title:'カフェ・飲食', subtitle:'温度まで、伝える。'},
-    living: {title:'住まい・リフォーム', subtitle:'暮らしを、想像できる。'},
-    product: {title:'商品・EC', subtitle:'商品の魅力を、主役に。'},
+    cm: {title:'CM制作', subtitle:'上の園商事 リフォーム篇'},
+    cafe: {title:'カフェ・飲食', subtitle:'朝を、ひと口。'},
+    living: {title:'住まい・リフォーム', subtitle:'木と暮らす家。'},
+    product: {title:'商品・EC', subtitle:'琥珀の余韻。'},
     source: {title:'編集前の元動画', subtitle:'実写素材2本・合計25秒', stock:true, duration:25, video:'source-25s.mp4',poster:'source-poster.webp'},
     'edit-a': {title:'パターンA・雰囲気から', subtitle:'香りで、ひと息。', stock:true, description:'注ぐシーンから始め、ひと息つく時間をイメージできる構成に。'},
     'edit-b': {title:'パターンB・つくる場面から', subtitle:'その一杯に、目がとまる。', stock:true, description:'コーヒーを淹れる手元から始め、一杯ができる流れを伝える構成に。'},
@@ -56,10 +57,11 @@
   function selectConsult(key){if(!cases[key])return;selected=key;service='video';if(industries[key])industryField.value=key;updateContact();}
   function openMedia(key,kind,trigger){
     const c=cases[key];if(!c)return;
+    document.querySelector('#commercial video').pause();
     activeMedia=key;opener=trigger;
     const actual=kind==='current'?galleryFormat:kind;
     const duration=c.duration||15;
-    const folder=c.stock?'assets/video-edit-demo/':'assets/creative-demos/';
+    const folder=c.stock?'assets/video-edit-demo/':'assets/collection26/';
     document.getElementById('dialog-category').textContent=actual==='video'?'VIDEO / '+duration+' SECONDS':'STATIC IMAGE / 4:5';
     document.getElementById('dialog-title').textContent=c.title+'｜制作デモ';
     video.pause();video.removeAttribute('src');video.load();image.removeAttribute('src');
@@ -138,3 +140,13 @@
   materialsField.addEventListener('change',updateContact);
   updateContact();
 })();
+
+{
+ const cm = document.querySelector('#commercial video');
+ const start = document.querySelector('.cm-start');
+ cm.controls = false;
+ start.hidden = false;
+ function showPlayer(){start.hidden=true;cm.controls=true;}
+ start.addEventListener('click',()=>{showPlayer();cm.focus();cm.play().catch(()=>{cm.controls=true;});});
+ cm.addEventListener('play',showPlayer);
+}
