@@ -4,6 +4,9 @@
     pizza: {title:'飲食',subtitle:'薪窯ピザ'},
     vanity: {title:'リフォーム',subtitle:'洗面室'},
     shoes: {title:'商品・EC',subtitle:'ランニングシューズ'},
+    recruit: {title:'採用',subtitle:'製造職の採用'},
+    salon: {title:'美容',subtitle:'ヘアサロン'},
+    estate: {title:'不動産',subtitle:'海辺のマンション'},
     cm: {title:'CM制作', subtitle:'上の園商事 リフォーム篇'},
     cafe: {title:'カフェ・飲食', subtitle:'朝を、ひと口。'},
     living: {title:'住まい・リフォーム', subtitle:'木と暮らす家。'},
@@ -14,7 +17,7 @@
     'edit-c': {title:'パターンC・使う場面から', subtitle:'次の休憩は、コーヒーに。', stock:true, description:'クロワッサンとコーヒーを並べ、朝のひと休みを提案します。'},
   };
   const services={video:'動画・画像制作',lp:'LP制作',both:'動画＋LP制作'};
-  const industries={cafe:'飲食・カフェ',product:'商品・EC',living:'住宅・リフォーム',beauty:'美容・サロン',school:'スクール・ジム',service:'企業・地域サービス',other:'その他'};
+  const industries={recruit:'製造・採用',estate:'不動産',cafe:'飲食・カフェ',product:'商品・EC',living:'住宅・リフォーム',beauty:'美容・サロン',school:'スクール・ジム',service:'企業・地域サービス',other:'その他'};
   const materials={ready:'動画がある',planned:'これから撮影する',advice:'何を撮ればよいか相談したい'};
   const industryField=document.getElementById('inquiry-industry');
   const purposeField=document.getElementById('inquiry-purpose');
@@ -57,7 +60,7 @@
   }
   function chooseService(value){if(!services[value])return;service=value;if(service==='lp')selected=null;updateContact();}
   function chooseIndustry(value){if(!industries[value])return;industryField.value=value;selected=null;updateContact();}
-  function selectConsult(key){if(!cases[key])return;selected=key;service='video';const sector=({pizza:'cafe',vanity:'living',shoes:'product'})[key]||key;if(industries[sector])industryField.value=sector;updateContact();}
+  function selectConsult(key){if(!cases[key])return;selected=key;service='video';const sector=({salon:'beauty',pizza:'cafe',vanity:'living',shoes:'product'})[key]||key;if(industries[sector])industryField.value=sector;updateContact();}
   function openMedia(key,kind,trigger){
     const c=cases[key];if(!c)return;
     document.querySelector('#commercial video').pause();
@@ -142,7 +145,7 @@
   purposeField.addEventListener('input',updateContact);
   materialsField.addEventListener('change',updateContact);
   const example=new URLSearchParams(location.search).get('example');
-  if(location.hash==='#contact' && ['cm','cafe','living','product','pizza','vanity','shoes'].includes(example)) selectConsult(example);
+  if(location.hash==='#contact' && ['cm','cafe','living','product','pizza','vanity','shoes','recruit','salon','estate'].includes(example)) selectConsult(example);
   else updateContact();
 })();
 
