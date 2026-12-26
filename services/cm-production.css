@@ -1,0 +1,30 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f2;color:#202722;font:16px/1.9 "Yu Gothic",sans-serif;line-break:strict;overflow-wrap:anywhere}
+nav,footer,.pair,section:not(.hero){width:min(90%,1140px);margin:auto}
+nav,footer{display:flex;align-items:center;gap:clamp(12px,3vw,40px);padding:20px 0;font-weight:700;font-size:14px}
+a{color:inherit;text-underline-offset:.3em}nav a,.button{text-decoration:none}
+.brand{margin-right:auto;font-size:clamp(14px,2vw,20px)}
+header,.hero,#ask{background:#111b19;color:#fffaf0}
+header{border-bottom:1px solid #ffffff25}
+section{padding:clamp(42px,6vw,94px) 0}
+.hero{background:radial-gradient(ellipse at right,#443927,#111b19 70%)}
+.pair,.grid{display:grid;gap:4%;grid-template-columns:2fr 3fr;align-items:center}
+figure{margin:0;min-width:0}figcaption,small{font-size:14px;letter-spacing:.06em;font-weight:bold;color:#875922}
+.hero small,figcaption,#ask small{color:#edcc95}
+video{display:block;width:100%;aspect-ratio:16/9;background:black;object-fit:contain;border-radius:12px;margin-bottom:14px}
+h1,h2,h3{font-family:"Yu Mincho",serif;line-height:1.45;margin:14px 0;letter-spacing:.01em}
+h1{font-size:clamp(25px,3.45vw,48px)}h2{font-size:clamp(25px,3.2vw,42px)}h3{font-size:24px}
+.button{display:inline-block;padding:14px 22px;border-radius:40px;background:#edcc95;color:#161c17;font-weight:bold;margin:12px 0}
+.button:hover{background:#ffe4b8}
+.grid{grid-template-columns:repeat(3,1fr);align-items:stretch;gap:28px;margin-top:32px}
+article{display:flex;flex-direction:column;min-width:0}
+article video{aspect-ratio:9/16;object-fit:cover}
+article p{margin:0 0 14px}article a{margin-top:auto;font-weight:bold}
+#price,dt,dd{border-top:1px solid #cfc8bb}
+dl{display:grid;grid-template-columns:1fr 2fr;margin:36px auto}
+dt,dd{padding:24px 0;margin:0}dt{font-weight:bold}
+ol{padding-left:1.5em}li{margin-bottom:10px}
+#ask{padding:44px 5%;border-radius:16px}
+footer{flex-wrap:wrap;justify-content:space-between;padding:30px 0}
+@media(max-width:800px){.pair,.grid,dl{display:block}figure,article{margin-top:36px}article{max-width:380px;margin-inline:auto}dd{border:0;padding-top:0}dt{padding-bottom:8px}nav,footer{font-size:12px;gap:10px;flex-wrap:wrap}h1{font-size:clamp(27px,8vw,40px)}.button{font-size:14px}}

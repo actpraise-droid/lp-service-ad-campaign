@@ -138,7 +138,9 @@
   industryField.addEventListener('change',()=>{selected=null;updateContact();});
   purposeField.addEventListener('input',updateContact);
   materialsField.addEventListener('change',updateContact);
-  updateContact();
+  const example=new URLSearchParams(location.search).get('example');
+  if(location.hash==='#contact' && ['cm','cafe','living','product'].includes(example)) selectConsult(example);
+  else updateContact();
 })();
 
 {

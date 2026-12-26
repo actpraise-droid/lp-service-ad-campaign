@@ -106,3 +106,14 @@
     padding: 12px 10px;
   }
 }
+
+.free-guide{background:#fff;color:#132e36;padding:clamp(14px,3vw,28px);border-radius:16px;margin:20px 0;text-align:left}
+.free-guide h3{font-size:clamp(18px,3vw,24px);margin:0 0 10px}
+.second-opinion-page .free-guide p,.free-guide span{font-size:14px;line-height:1.8;color:#38545c}
+.free-guide details{border-bottom:1px solid #cbdedc;padding:10px 0}
+.free-guide summary{cursor:pointer;font-weight:bold;padding:6px 0}
+.free-guide summary span{font-weight:400;display:inline-block}
+.free-guide button{background:#075b55;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;font:inherit;font-size:14px;margin:8px 0;min-height:44px}
+.free-guide label{display:block;margin:20px 0 6px;font-weight:bold}
+.free-guide textarea{width:100%;box-sizing:border-box;border:1px solid #aec5c6;background:#f6faf9;border-radius:8px;padding:10px;font-family:inherit;font-size:16px;line-height:1.7;color:#173740;resize:vertical}
+#free-send{scroll-margin-top:130px}
