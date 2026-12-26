@@ -5,10 +5,10 @@
     cafe: {title:'カフェ・飲食', subtitle:'朝を、ひと口。'},
     living: {title:'住まい・リフォーム', subtitle:'木と暮らす家。'},
     product: {title:'商品・EC', subtitle:'琥珀の余韻。'},
-    source: {title:'編集前の元動画', subtitle:'実写素材2本・合計25秒', stock:true, duration:25, video:'source-25s.mp4',poster:'source-poster.webp'},
-    'edit-a': {title:'パターンA・雰囲気から', subtitle:'香りで、ひと息。', stock:true, description:'注ぐシーンから始め、ひと息つく時間をイメージできる構成に。'},
-    'edit-b': {title:'パターンB・つくる場面から', subtitle:'その一杯に、目がとまる。', stock:true, description:'コーヒーを淹れる手元から始め、一杯ができる流れを伝える構成に。'},
-    'edit-c': {title:'パターンC・使う場面から', subtitle:'次の休憩は、コーヒーに。', stock:true, description:'休憩する場面を言葉にして、自分の生活に重ねられる構成に。'},
+    source: {title:'編集前の元動画', subtitle:'実写とAI生成素材・25秒・無音', stock:true, duration:25, video:'source-25s.mp4',poster:'source-poster.webp'},
+    'edit-a': {title:'パターンA・雰囲気から', subtitle:'香りで、ひと息。', stock:true, description:'朝の光が差す店内から、湯気の立つ一杯へ。ゆっくり過ごす時間を描きました。'},
+    'edit-b': {title:'パターンB・つくる場面から', subtitle:'その一杯に、目がとまる。', stock:true, description:'豆の質感とバリスタの手元を近くから。抽出の瞬間までを追います。'},
+    'edit-c': {title:'パターンC・使う場面から', subtitle:'次の休憩は、コーヒーに。', stock:true, description:'クロワッサンとコーヒーを並べ、朝のひと休みを提案します。'},
   };
   const services={video:'動画・画像制作',lp:'LP制作',both:'動画＋LP制作'};
   const industries={cafe:'飲食・カフェ',product:'商品・EC',living:'住宅・リフォーム',beauty:'美容・サロン',school:'スクール・ジム',service:'企業・地域サービス',other:'その他'};
@@ -61,12 +61,12 @@
     activeMedia=key;opener=trigger;
     const actual=kind==='current'?galleryFormat:kind;
     const duration=c.duration||15;
-    const folder=c.stock?'assets/video-edit-demo/':'assets/collection26/';
+    const folder=c.stock?'assets/coffee26/':'assets/collection26/';
     document.getElementById('dialog-category').textContent=actual==='video'?'VIDEO / '+duration+' SECONDS':'STATIC IMAGE / 4:5';
     document.getElementById('dialog-title').textContent=c.title+'｜制作デモ';
     video.pause();video.removeAttribute('src');video.load();image.removeAttribute('src');
     video.hidden=actual!=='video';image.hidden=actual!=='image';
-    note.textContent=(c.stock?'実写ストック素材を使った制作デモです。':'AI生成素材を使用した制作デモです。')+(actual==='video'?duration+'秒・音声なし。':'静止画の見本です。');
+    note.textContent=(c.stock?'実写とAI生成画像を使った制作デモです。':'AI生成素材を使用した制作デモです。')+(actual==='video'?duration+(c.stock&&key!=='source'?'秒・ナレーションと音楽付き。':'秒・音声なし。'):'静止画の見本です。');
     if(actual==='video'){
       video.src=folder+(c.video||key+'-15s.mp4');video.poster=folder+(c.poster||key+'-poster.webp');
       video.setAttribute('aria-label',c.title+'の'+duration+'秒動画');
@@ -82,7 +82,7 @@
     const key='edit-'+variant,c=cases[key];
     const poster=document.getElementById('result-poster');
     const button=document.getElementById('result-open');
-    poster.src='assets/video-edit-demo/'+key+(compareFormat==='image'?'-static.webp':'-poster.webp');
+    poster.src='assets/coffee26/'+key+(compareFormat==='image'?'-static.webp':'-poster.webp');
     poster.alt=c.title+'：'+c.subtitle;poster.width=540;poster.height=compareFormat==='image'?675:960;
     button.dataset.open=key;button.dataset.kind=compareFormat;
     button.classList.toggle('is-image',compareFormat==='image');

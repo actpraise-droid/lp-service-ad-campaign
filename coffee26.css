@@ -1,0 +1,12 @@
+.hero-edit{background:radial-gradient(ellipse at 80% 10%,#32483c,transparent 65%),#0d201b;color:#fff9e8;border:1px solid #a38957;box-shadow:0 18px 45px #18322922}
+.hero-edit .edit-heading,.hero-edit .edit-arrow,.hero-edit .phone-label{color:#f8d598}
+.hero-edit .edit-heading{font:600 13px/1.5 'Yu Gothic',sans-serif;margin-bottom:10px}
+.hero-edit .edit-heading-dot{font-size:11px}
+.hero-edit .phone-label>span,.hero-edit .demo-note{color:#f0efe5}
+.hero-edit .edit-tags span{border-color:#b59d6d80;color:#f9e3ba}
+.hero-edit .phone-play{bottom:4%;padding:5px 10px;font-size:11px}
+.hero-edit .phone-play span{margin-left:4px;font-size:11px}
+.hero-edit .phone-after .phone-play{background:#ffe1a5;color:#211605}
+.hero-edit .phone-media:focus-visible{outline:3px solid #ffda8f;outline-offset:4px}
+@media(max-width:510px){.hero-edit .edit-heading{font-size:11px}.hero-edit .phone-play,.hero-edit .phone-play span{font-size:10px}.hero-edit .phone-play{padding:5px 6px}.hero-edit .edit-tags span{padding:3px 6px}.hero-edit .phone-label{letter-spacing:0;flex-wrap:wrap;gap:4px}.hero-edit .edit-heading-dot{font-size:10px}}
+@media(max-width:650px){.hero-edit .phone-play{top:5%;bottom:auto}.hero-edit .phone-label>span{font-size:10px}}
