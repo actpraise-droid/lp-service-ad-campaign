@@ -66,9 +66,9 @@
     document.getElementById('dialog-title').textContent=c.title+'｜制作デモ';
     video.pause();video.removeAttribute('src');video.load();image.removeAttribute('src');
     video.hidden=actual!=='video';image.hidden=actual!=='image';
-    note.textContent=(c.stock?'実写とAI生成画像を使った制作デモです。':'AI生成素材を使用した制作デモです。')+(actual==='video'?duration+(c.stock&&key!=='source'?'秒・ナレーションと音楽付き。':'秒・音声なし。'):'静止画の見本です。');
+    note.textContent=(c.stock?'実写とAI生成画像を使った制作デモです。':'AI生成素材を使用した制作デモです。')+(actual==='video'?duration+(key!=='source'?'秒・ナレーションと音楽付き。':'秒・音声なし。'):'静止画の見本です。');
     if(actual==='video'){
-      video.src=folder+(c.video||key+'-15s.mp4');video.poster=folder+(c.poster||key+'-poster.webp');
+      video.src=(c.stock?folder:'assets/advoice/')+(c.video||key+'-15s.mp4');video.poster=folder+(c.poster||key+'-poster.webp');
       video.setAttribute('aria-label',c.title+'の'+duration+'秒動画');
     }else{
       image.src=folder+key+(c.stock?'-static.png':'-poster.png');
@@ -108,10 +108,10 @@
       galleryFormat=control.dataset.format;
       document.querySelectorAll('[data-format]').forEach(b=>b.setAttribute('aria-pressed',String(b===control)));
       document.querySelectorAll('.sample-media').forEach(b=>b.setAttribute('aria-label',cases[b.dataset.open].title+(galleryFormat==='video'?'の動画見本を再生':'の静止画見本を拡大')));
-      document.querySelectorAll('.sample-card .media-type').forEach(el=>el.textContent=galleryFormat==='video'?'15秒 / 縦型動画':'4:5 / 静止画');
+      document.querySelectorAll('.sample-card .media-type').forEach(el=>el.textContent=galleryFormat==='video'?'15秒 / 音声あり':'4:5 / 静止画');
       document.querySelectorAll('.sample-card .play-icon').forEach(el=>el.textContent=galleryFormat==='video'?'▶':'＋');
       document.querySelectorAll('.sample-card .view-label').forEach(el=>el.textContent=galleryFormat==='video'?'動画を再生':'画像を拡大');
-      document.getElementById('gallery-status').textContent=galleryFormat==='video'?'3種類の縦型動画。15秒・音声なし。タップすると大きく再生できます。':'3種類の静止画。タップすると大きな画像で文字や仕上がりを確認できます。';
+      document.getElementById('gallery-status').textContent=galleryFormat==='video'?'3種類の縦型動画。各15秒・ナレーションと音楽付き。タップすると大きく再生できます。':'3種類の静止画。タップすると大きな画像で文字や仕上がりを確認できます。';
     }
     if(control.tagName==='A'){
       const href=control.getAttribute('href')||'';
