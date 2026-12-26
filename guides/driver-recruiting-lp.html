@@ -44,7 +44,7 @@
           "description": "ドライバー採用のためのLP（採用ページ）の作り方を解説します。運ぶ物・距離・必要な免許・給与の決まり方の書き方、構成の見本、車や点呼の写真・動画の見せ方、労働時間の決まり、費用の目安をまとめました。",
           "image": "https://dosen-lab.co.jp/assets/og-image.jpg",
           "datePublished": "2026-11-13",
-          "dateModified": "2026-11-13",
+          "dateModified": "2026-12-27",
           "inLanguage": "ja-JP",
           "author": {
             "@id": "https://dosen-lab.co.jp/#person-komatsu"
@@ -261,7 +261,7 @@
       <article class="guide-article">
         <p class="guide-eyebrow">Driver Recruiting Guide</p>
         <h1>ドライバー採用LPの作り方<br>運送会社の求人に応募が来る構成と見本</h1>
-        <p class="guide-byline"><span>執筆：<a href="../about.html">小松 昌</a>（株式会社MG ActPraise 代表／神奈川県鎌倉市腰越）</span><span class="dot">•</span><time datetime="2026-11-13">公開 2026.11.13</time><span class="dot">•</span><time datetime="2026-11-13">最終更新 2026.11.13</time></p>
+        <p class="guide-byline"><span>執筆：<a href="../about.html">小松 昌</a>（株式会社MG ActPraise 代表／神奈川県鎌倉市腰越）</span><span class="dot">•</span><time datetime="2026-11-13">公開 2026.11.13</time><span class="dot">•</span><time datetime="2026-12-27">最終更新 2026.12.27</time></p>
         <p class="guide-lead">
           ドライバー採用のLPは、運送会社の求人を見た人に「何を、どこまで、どの車で運ぶのか」を伝え、応募や会社見学へ進んでもらうための1ページです。トラックドライバーの募集を例に、構成の見本、仕事の中身と給与の書き方、車や点呼の見せ方、応募の入口をまとめました。
         </p>
@@ -382,6 +382,16 @@
             </table>
           </div>
           <p>くわしくは、<a href="../services/recruiting-video-lp.html">採用LP＋求人動画の制作</a>、<a href="../services/recruiting-lp.html">採用LP制作</a>、<a href="../services/lp-production.html#price">LP制作の料金と範囲</a>をご覧ください。</p>
+          <p>一つの職種を一つの勤務地で募集するなら、仕事内容と応募条件を1ページにまとめられます。職種ごとに条件や応募先が異なる場合は、ページを分ける方法もご相談ください。</p>
+          <p><a id="job-consult" class="button primary" style="white-space:normal;max-width:100%;height:auto;text-align:center" href="../services/lp-production.html#contact" data-analytics-event="contact_click">運行例を載せた採用LPを相談する</a></p>
+          <script>
+            document.getElementById('job-consult').addEventListener('click', event => {
+              if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              try {
+                sessionStorage.setItem('dosen_inquiry_prefill_v1', JSON.stringify({text: '配送エリアや帰宅時間が伝わる運行例を載せたドライバー採用ページを相談したいです。', savedAt: Date.now()}));
+              } catch { /* 保存できない場合もフォームへ移動する */ }
+            });
+          </script>
         </section>
 
         <section class="guide-section" id="faq">

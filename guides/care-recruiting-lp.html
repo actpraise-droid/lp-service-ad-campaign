@@ -44,7 +44,7 @@
           "description": "介護の採用LP・採用サイトの作り方を解説します。夜勤やシフト、資格の支援など応募する人が気にすることへの答え方、構成の見本、見学の受け入れ、職員の写真と動画の見せ方、費用の目安をまとめました。",
           "image": "https://dosen-lab.co.jp/assets/og-image.jpg",
           "datePublished": "2026-11-13",
-          "dateModified": "2026-11-13",
+          "dateModified": "2026-12-27",
           "inLanguage": "ja-JP",
           "author": {
             "@id": "https://dosen-lab.co.jp/#person-komatsu"
@@ -269,7 +269,7 @@
       <article class="guide-article">
         <p class="guide-eyebrow">Care Recruiting Guide</p>
         <h1>介護の採用LP・採用サイトの作り方<br>応募と見学につなげる構成と見本</h1>
-        <p class="guide-byline"><span>執筆：<a href="../about.html">小松 昌</a>（株式会社MG ActPraise 代表／神奈川県鎌倉市腰越）</span><span class="dot">•</span><time datetime="2026-11-13">公開 2026.11.13</time><span class="dot">•</span><time datetime="2026-11-13">最終更新 2026.11.13</time></p>
+        <p class="guide-byline"><span>執筆：<a href="../about.html">小松 昌</a>（株式会社MG ActPraise 代表／神奈川県鎌倉市腰越）</span><span class="dot">•</span><time datetime="2026-11-13">公開 2026.11.13</time><span class="dot">•</span><time datetime="2026-12-27">最終更新 2026.12.27</time></p>
         <p class="guide-lead">
           介護の採用LP・採用サイトは、求人サイトや検索から来た人に、応募・職場見学・応募前の質問をしてもらうためのページです。介護職員・ヘルパー・看護職などを募集したい、デイサービス・訪問介護・施設の事業者に向けて、構成の見本、最初の画面の文言、見学の受け入れ、職員の写真と動画の見せ方、費用の目安をまとめました。
         </p>
@@ -387,6 +387,16 @@
           </div>
           <p>撮り方の案内は、こちらで用意します。打ち合わせはオンラインで、全国から依頼できます。相談と見積もりは無料で、2営業日以内にメールで返信します。営業の電話はしません。応募数や採用数の保証はありません。</p>
           <p>くわしくは、<a href="../services/recruiting-video-lp.html">採用LP＋求人動画の制作</a>、<a href="../services/recruiting-lp.html">採用LP制作</a>、<a href="../services/lp-production.html#price">LP制作の料金と範囲</a>をご覧ください。</p>
+          <p>一つの職種を一つの勤務地で募集するなら、仕事内容と応募条件を1ページにまとめられます。職種ごとに条件や応募先が異なる場合は、ページを分ける方法もご相談ください。</p>
+          <p><a id="job-consult" class="button primary" style="white-space:normal;max-width:100%;height:auto;text-align:center" href="../services/lp-production.html#contact" data-analytics-event="contact_click">施設見学につながる採用LPを相談する</a></p>
+          <script>
+            document.getElementById('job-consult').addEventListener('click', event => {
+              if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              try {
+                sessionStorage.setItem('dosen_inquiry_prefill_v1', JSON.stringify({text: '介護職の採用で、応募前に施設見学を選べるページを相談したいです。', savedAt: Date.now()}));
+              } catch { /* 保存できない場合もフォームへ移動する */ }
+            });
+          </script>
         </section>
 
         <section class="guide-section" id="faq">

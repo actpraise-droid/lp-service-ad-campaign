@@ -44,7 +44,7 @@
           "description": "製造業の採用LP・採用サイトの作り方を解説します。工場の作業者や機械オペレーターの募集を例にした構成の見本、作業の中身と交替勤務の書き方、工場の中の写真・動画の見せ方、応募の入口、費用の目安をまとめました。",
           "image": "https://dosen-lab.co.jp/assets/og-image.jpg",
           "datePublished": "2026-11-13",
-          "dateModified": "2026-11-13",
+          "dateModified": "2026-12-27",
           "inLanguage": "ja-JP",
           "author": {
             "@id": "https://dosen-lab.co.jp/#person-komatsu"
@@ -269,7 +269,7 @@
       <article class="guide-article">
         <p class="guide-eyebrow">Manufacturing Recruiting Guide</p>
         <h1>製造業の採用LP・採用サイトの作り方<br>工場の仕事が伝わる構成と見本</h1>
-        <p class="guide-byline"><span>執筆：<a href="../about.html">小松 昌</a>（株式会社MG ActPraise 代表／神奈川県鎌倉市腰越）</span><span class="dot">•</span><time datetime="2026-11-13">公開 2026.11.13</time><span class="dot">•</span><time datetime="2026-11-13">最終更新 2026.11.13</time></p>
+        <p class="guide-byline"><span>執筆：<a href="../about.html">小松 昌</a>（株式会社MG ActPraise 代表／神奈川県鎌倉市腰越）</span><span class="dot">•</span><time datetime="2026-11-13">公開 2026.11.13</time><span class="dot">•</span><time datetime="2026-12-27">最終更新 2026.12.27</time></p>
         <p class="guide-lead">
           製造業の採用LP・採用サイトは、工場の仕事を知らない人に「何を作り、どんな作業をするのか」を伝え、応募や工場見学へ進んでもらうためのページです。この記事では、作業者・機械オペレーター・検査・技術職の募集を例に、構成の見本、仕事の中身の書き方、工場の中の見せ方、応募の入口をまとめました。
         </p>
@@ -394,6 +394,16 @@
             </table>
           </div>
           <p>くわしくは、<a href="../services/recruiting-video-lp.html">採用LP＋求人動画の制作</a>、<a href="../services/recruiting-lp.html">採用LP制作</a>、<a href="../services/lp-production.html#price">LP制作の料金と範囲</a>をご覧ください。</p>
+          <p>一つの職種を一つの勤務地で募集するなら、仕事内容と応募条件を1ページにまとめられます。職種ごとに条件や応募先が異なる場合は、ページを分ける方法もご相談ください。</p>
+          <p><a id="job-consult" class="button primary" style="white-space:normal;max-width:100%;height:auto;text-align:center" href="../services/lp-production.html#contact" data-analytics-event="contact_click">工場の仕事を伝える採用LPを相談する</a></p>
+          <script>
+            document.getElementById('job-consult').addEventListener('click', event => {
+              if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              try {
+                sessionStorage.setItem('dosen_inquiry_prefill_v1', JSON.stringify({text: '製造職の一日の流れと、未経験者への研修をどう見せるか相談したいです。', savedAt: Date.now()}));
+              } catch { /* 保存できない場合もフォームへ移動する */ }
+            });
+          </script>
         </section>
 
         <section class="guide-section" id="faq">
