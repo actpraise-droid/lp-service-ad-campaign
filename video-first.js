@@ -182,6 +182,41 @@
   purposeField.addEventListener('input',updateContact);
   materialsField.addEventListener('change',updateContact);
   const example=new URLSearchParams(location.search).get('example');
+  const plan = new URLSearchParams(location.search).get('plan');
+  const plans = new Map([
+  [
+    "first",
+    [
+      "salon",
+      "美容室の初回カット予約向け。相談する場面と仕上がりをつないだ15秒の縦型広告を作りたいです。"
+    ]
+  ],
+  [
+    "return",
+    [
+      "salon",
+      "美容室の再来店向け。ブローの手元と担当者を見せ、指名予約へ案内する15秒の縦型広告を相談したいです。"
+    ]
+  ],
+  [
+    "seat",
+    [
+      "pizza",
+      "飲食店の席予約向け。焼き上がりと店内のテーブルを映し、空席確認へつなぐ15秒の縦型広告を希望します。"
+    ]
+  ],
+  [
+    "takeout",
+    [
+      "pizza",
+      "テイクアウト向け。焼き上がりから箱を閉じる場面へつなぎ、受け取り時間の選択を促す15秒の縦型広告を希望します。"
+    ]
+  ]
+]);
+  const preset = plans.get(plan);
+  if(location.hash==='#contact' && preset && preset[0]===example && !purposeField.value){
+    purposeField.value=preset[1];
+  }
   if(location.hash==='#contact' && ['cm','cafe','living','product','pizza','vanity','shoes','recruit','salon','estate'].includes(example)) selectConsult(example);
   else updateContact();
 })();
