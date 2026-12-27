@@ -60,27 +60,71 @@
   }
   function chooseService(value){if(!services[value])return;service=value;if(service==='lp')selected=null;updateContact();}
   function chooseIndustry(value){if(!industries[value])return;industryField.value=value;selected=null;updateContact();}
-  function selectConsult(key){if(!cases[key])return;selected=key;service='video';const sector=({salon:'beauty',pizza:'cafe',vanity:'living',shoes:'product'})[key]||key;if(industries[sector])industryField.value=sector;updateContact();}
+  function selectConsult(key){if(!cases[key])return;selected=key;service='video';const sector=({cm:'living',salon:'beauty',pizza:'cafe',vanity:'living',shoes:'product'})[key]||key;if(industries[sector])industryField.value=sector;updateContact();}
+  const reels=Array.from(document.querySelectorAll('.reel'));
+  const status=document.getElementById('gallery-status');
+  const grid=document.getElementById('reel-grid');
+  const types=document.getElementById('reel-types');
+  const nav=document.getElementById('reel-nav');
+  let genre='すべて';
+  function showGallery(mode,filter){
+    galleryFormat=mode;
+    genre=filter;
+    const still=mode==='image';
+    grid.hidden=types.hidden=still;
+    document.getElementById('still-gallery').hidden=!still;
+    document.getElementById('reel-info').hidden=still;
+    document.querySelectorAll('[data-format]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.format)));
+    types.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(genre===b.dataset.genre)));
+    reels.forEach(card=>card.hidden=genre!=='すべて' && card.dataset.category!==genre);
+    const count=reels.filter(r=>!r.hidden).length;
+    status.textContent=still?'静止画3点　／　選ぶと拡大します。':(genre==='すべて'?'全':genre+'　')+count+'本　／　タップすると音声付きで再生します。';
+  }
+  function visitAnchor(){
+    const target=reels.find(card=>'#'+card.id===location.hash);
+    if(target){showGallery('video','すべて');target.scrollIntoView({block:'center'});}
+  }
+  window.addEventListener('hashchange',visitAnchor);
+  visitAnchor();
+  function matches(){return reels.filter(r=>!r.hidden).map(r=>r.querySelector('[data-open]'));}
+  nav.addEventListener('click',event=>{
+    const b=event.target.closest('[data-step]');
+    if(!b)return;
+    const list=matches();
+    const i=list.findIndex(el=>el.dataset.open===activeMedia);
+    const next=list[(i+Number(b.dataset.step)+list.length)%list.length];
+    openMedia(next.dataset.open,'video',opener);
+  });
   function openMedia(key,kind,trigger){
     const c=cases[key];if(!c)return;
     document.querySelector('#commercial video').pause();
     activeMedia=key;opener=trigger;
     const actual=kind==='current'?galleryFormat:kind;
-    const duration=c.duration||15;
+    const duration=key==='cm'?34.5:c.duration||15;
+    const list=matches();
+    const index=list.findIndex(b=>b.dataset.open===key);
+    const inGallery=actual==='video' && index>=0 && !grid.hidden;
+    nav.hidden=!inGallery||list.length<2;
+    dialog.classList.toggle('show-reel',inGallery);
+    dialog.classList.toggle('wide-reel',key==='cm');
+    document.getElementById('reel-pos').textContent=(index+1)+' / '+list.length;
     const folder=c.stock?'assets/coffee26/':'assets/collection26/';
     document.getElementById('dialog-category').textContent=actual==='video'?'VIDEO / '+duration+' SECONDS':'STATIC IMAGE / 4:5';
-    document.getElementById('dialog-title').textContent=c.title+'｜制作デモ';
+    document.getElementById('dialog-title').textContent=inGallery?list[index].closest('.reel').querySelector('h3').textContent:c.title+'｜制作デモ';
     video.pause();video.removeAttribute('src');video.load();image.removeAttribute('src');
     video.hidden=actual!=='video';image.hidden=actual!=='image';
     note.textContent=(c.stock?'実写とAI生成画像を使った制作デモです。':'AI生成素材を使用した制作デモです。')+(actual==='video'?duration+(key!=='source'?'秒・ナレーションと音楽付き。':'秒・音声なし。'):'静止画の見本です。');
     if(actual==='video'){
-      video.src=(c.stock?folder:'assets/advoice/')+(c.video||key+'-15s.mp4');video.poster=folder+(c.poster||key+'-poster.webp');
+      const group=['recruit','salon','estate'].includes(key)?'trio27':['pizza','vanity','shoes'].includes(key)?'genre27':null;
+      video.src=key==='cm'?'assets/uenosono-cm.mp4':group?'assets/'+group+'/'+key+'.mp4':(c.stock?folder:'assets/advoice/')+(c.video||key+'-15s.mp4');
+      video.poster=inGallery?list[index].querySelector('img').src:folder+(c.poster||key+'-poster.webp');
+      if(key==='cm')note.textContent='上の園商事様 リフォーム篇　／　34.5秒・音声あり';
       video.setAttribute('aria-label',c.title+'の'+duration+'秒動画');
     }else{
       image.src=folder+key+(c.stock?'-static.png':'-poster.png');
       image.alt=c.title+'の静止画制作デモ。'+c.subtitle;
     }
-    document.body.style.overflow='hidden';dialog.showModal();document.getElementById('dialog-close').focus();
+    document.body.style.overflow='hidden';if(!dialog.open){dialog.showModal();document.getElementById('dialog-close').focus();}
     if(actual==='video')video.play().catch(()=>{note.textContent+=' 再生ボタンを押してご確認ください。';});
     track('creative_sample_open',{sample_id:key,media_type:actual});
   }
@@ -110,15 +154,8 @@
     if(control.dataset.consult)selectConsult(control.dataset.consult);
     if(control.dataset.variant){variant=control.dataset.variant;updateComparison();}
     if(control.dataset.compareFormat){compareFormat=control.dataset.compareFormat;updateComparison();}
-    if(control.dataset.format){
-      galleryFormat=control.dataset.format;
-      document.querySelectorAll('[data-format]').forEach(b=>b.setAttribute('aria-pressed',String(b===control)));
-      document.querySelectorAll('.sample-media').forEach(b=>b.setAttribute('aria-label',cases[b.dataset.open].title+(galleryFormat==='video'?'の動画見本を再生':'の静止画見本を拡大')));
-      document.querySelectorAll('.sample-card .media-type').forEach(el=>el.textContent=galleryFormat==='video'?'15秒 / 音声あり':'4:5 / 静止画');
-      document.querySelectorAll('.sample-card .play-icon').forEach(el=>el.textContent=galleryFormat==='video'?'▶':'＋');
-      document.querySelectorAll('.sample-card .view-label').forEach(el=>el.textContent=galleryFormat==='video'?'動画を再生':'画像を拡大');
-      document.getElementById('gallery-status').textContent=galleryFormat==='video'?'3種類の縦型動画。各15秒・ナレーションと音楽付き。タップすると大きく再生できます。':'3種類の静止画。タップすると大きな画像で文字や仕上がりを確認できます。';
-    }
+    if(control.dataset.format)showGallery(control.dataset.format,genre);
+    if(control.dataset.genre || control.dataset.jump)showGallery('video',control.dataset.genre||control.dataset.jump);
     if(control.tagName==='A'){
       const href=control.getAttribute('href')||'';
       if(href==='services/lp-production.html#contact')savePrefill();
