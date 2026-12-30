@@ -1,5 +1,29 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W72X3ZKMM"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-6W72X3ZKMM');
+function monitorTrack(action){
+  gtag('event','monitor_'+action,{monitor_type:'cleaning'});
+}
+document.addEventListener('click',function(e){
+  const a=e.target.closest('a');
+  if(!a)return;
+  const h=a.getAttribute('href')||'';
+  if(h==='#contact')monitorTrack('contact_click');
+  if(h.startsWith('mailto:'))monitorTrack('mail_click');
+});
+document.addEventListener('playing',function(e){
+  if(e.target.tagName==='VIDEO'&&!e.target.dataset.measured){
+    e.target.dataset.measured='1';monitorTrack('video_start');
+  }
+},true);
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>湘南のハウスクリーニング業者向け｜成果報酬型SNS動画制作・30日間モニター｜導線デベロッパー</title>
 <meta name="description" content="湘南のハウスクリーニング事業者向けに、字幕・BGM・ナレーション付きの30秒の縦型動画と投稿文を制作。専用経路からの新規予約で水回り5点の清掃と入金が完了したら、1世帯税込4,400円。上限33,000円。">
 <meta name="theme-color" content="#fafcfd"><meta property="og:title" content="湘南のハウスクリーニング事業者限定｜清掃・入金後に支払うSNS動画制作"><meta property="og:type" content="website"><meta property="og:image" content="https://dosen-lab.co.jp/assets/monitor28/clean.webp">
@@ -73,7 +97,7 @@ function draft(){
 }
 ['salon','menu','channel'].forEach(k=>el(k).addEventListener('input',draft));draft();
 document.querySelector('.copy').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(el('draft').value);el('message').textContent='相談文をコピーしました。'}
+ try{await navigator.clipboard.writeText(el('draft').value);monitorTrack('copy_success');el('message').textContent='相談文をコピーしました。'}
  catch{el('draft').focus();el('draft').select();el('message').textContent='選択した相談文をコピーしてください。'}
 });
 function sticky(){document.querySelector('.float').classList.toggle('visible',document.querySelector('.hero').getBoundingClientRect().bottom<0 && el('contact').getBoundingClientRect().top>innerHeight)}
