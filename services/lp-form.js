@@ -68,6 +68,11 @@
     const values = {};
     keys.forEach(key => { values[key] = form.elements[key].value.trim(); });
     if (!values.company || !values.purpose) { show('会社・店舗名とご相談内容をご入力ください。', true); return; }
+    const choice = document.getElementById('creative-kind');
+    if (choice) {
+      const pack = choice.value === 'video' ? '・49,800円（税別）' : '';
+      values.purpose = '【' + choice.selectedOptions[0].textContent + pack + '】' + values.purpose;
+    }
     setBusy(true);
     // Once the user retries, its persisted id will recover any saved receipt.
     // Retire the previous response before an asynchronous preparation wait.
@@ -134,10 +139,10 @@
       clearTimeout(timer); completed = true; active.succeeded = true;
       const receipt = { receiptId: result.receiptId, receivedAt: Date.now(), isTest: result.isTest === true };
       let saved = false;
-      try { sessionStorage.setItem('dosen_lead_receipt_v1', JSON.stringify(receipt)); sessionStorage.removeItem(pendingKey); saved = true; } catch (_) {}
+      try { if (!document.body.dataset.creative) sessionStorage.setItem('dosen_lead_receipt_v1', JSON.stringify(receipt)); sessionStorage.removeItem(pendingKey); saved = true; } catch (_) {}
       show('ご相談を受け付けました。ありがとうございます。');
       const next = () => {
-        if (saved) location.assign('lp-thanks.html');
+        if (saved && !document.body.dataset.creative) location.assign('lp-thanks.html');
         else { form.hidden = true; document.getElementById('lp-inline-success').hidden = false; }
       };
       if (window.DosenLeadTracking) window.DosenLeadTracking.lead(receipt, next);
@@ -148,6 +153,7 @@
       show(typeof result.error === 'string' && result.error.length < 200 ? result.error : '送信できませんでした。少し時間をおいて再度お試しください。', true);
     }
   });
+  if (document.body.dataset.creative && isEndpoint(config.endpoint)) button.disabled = false;
   window.addEventListener('pageshow', event => {
     if (event.persisted && completed) {
       form.reset(); completed = false; active = null; startedAt = Date.now();

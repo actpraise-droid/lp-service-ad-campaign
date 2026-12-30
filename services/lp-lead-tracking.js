@@ -13,20 +13,20 @@
     }
   } catch { /* 参照元のない訪問 */ }
   const safeParams = params => {
-    const output = { service: 'lp_production', page_location: location.origin + location.pathname };
+    const output = { service: document.body.dataset.creative || 'lp_production', page_location: location.origin + location.pathname };
     for (const key of ['placement', 'section_id']) {
       if (params && /^[a-z0-9_]{1,32}$/.test(params[key] || '')) output[key] = params[key];
     }
     return output;
   };
-  if (enabled && typeof window.gtag === 'function' && config.googleAdsId) {
+  if (enabled && typeof window.gtag === 'function' && !document.body.dataset.creative && config.googleAdsId) {
     window.gtag('config', config.googleAdsId, { send_page_view: false, allow_enhanced_conversions: false });
   }
   window.DosenLeadTracking = Object.freeze({
     event(name, params = {}) {
       if (!enabled || !allowed.has(name) || name === 'generate_lead' || typeof window.gtag !== 'function') return;
       window.gtag('event', name, { ...safeParams(params), ...(guide ? {recruiting_guide: guide} : {}), send_to: 'G-6W72X3ZKMM', transport_type: 'beacon' });
-      const label = config.conversions && config.conversions[name];
+      const label = !document.body.dataset.creative && config.conversions && config.conversions[name];
       if (label && !seen.has(name)) {
         seen.add(name);
         window.gtag('event', 'conversion', { send_to: label, ...safeParams(params), transport_type: 'beacon' });
@@ -45,7 +45,7 @@
       window.setTimeout(finish, 1200);
       try {
         window.gtag('event', 'generate_lead', { ...safeParams(), ...(guide ? {recruiting_guide: guide} : {}), send_to: 'G-6W72X3ZKMM', transaction_id: receipt.receiptId, transport_type: 'beacon' });
-        const label = config.conversions && config.conversions.generate_lead;
+        const label = !document.body.dataset.creative && config.conversions && config.conversions.generate_lead;
         if (label) window.gtag('event', 'conversion', { send_to: label, transaction_id: receipt.receiptId, ...safeParams(), event_callback: finish, event_timeout: 1000, transport_type: 'beacon' });
         else finish();
       } catch (_) { finish(); }

@@ -1,0 +1,60 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>動画・画像・運営のご相談｜導線デベロッパー</title>
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="lp-production.css?v=20261225">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W72X3ZKMM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6W72X3ZKMM');</script>
+<style>#contact{display:block;padding:32px 5%;max-width:840px;margin:auto}#contact h1{font-size:clamp(24px,5vw,38px);line-height:1.4;margin:18px 0}#estimate{font-size:16px;line-height:1.7;margin:0;color:inherit}#contact select{max-width:100%}</style>
+</head><body class="legal-body shonan-lp" data-creative="video"><main id="main">
+<section class="lp-contact" id="contact"><a href="/#contact">← 導線デベロッパー</a>
+<h1>動画・画像・運営のご相談</h1><p>メールアプリ不要。ご予算は「相談して決めたい」で受け付けます。</p>
+<form id="lp-inquiry-form" action="about:blank" class="lp-inquiry-form" aria-describedby="lp-form-privacy" method="post">
+          <fieldset>
+            <legend class="lp-sr-only">制作・運営のご相談</legend>
+            <div class="lp-form-grid">
+<label class="lp-form-wide">相談するサービス<select id="creative-kind" required>
+<option value="video">広告動画パック</option><option value="cm">CM制作</option>
+<option value="image">画像制作</option><option value="youtube">YouTube運営</option></select></label>
+<p class="lp-form-wide" id="estimate" aria-live="polite"></p>
+              <label for="lp-company">会社・店舗名 <span class="lp-required">必須</span><input id="lp-company" name="company" type="text" autocomplete="organization" maxlength="120" required placeholder="例：株式会社〇〇 / 〇〇商店"></label>
+              <label for="lp-contact-email">返信先メール <span class="lp-required">必須</span><input id="lp-contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="例：info@example.jp"></label>
+              <label class="lp-form-wide" for="lp-website">現在のサイト・SNS <span class="lp-optional">任意</span><input id="lp-website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="500" placeholder="例：example.jp または @アカウント名"></label>
+              <label class="lp-form-wide" for="lp-purpose">ご相談内容 <span class="lp-required">必須</span><textarea id="lp-purpose" name="purpose" rows="4" maxlength="940" required placeholder="例：美容室の予約を増やしたい。スマホで撮った素材があります。" ></textarea></label>
+              <p id="lp-prefill-note" class="lp-form-wide lp-prefill-note" role="status" hidden>前のページで選んだ内容を入れました。続きを書き足したり、書き換えたりできます。<button type="button" id="lp-prefill-clear">入れた内容を消す</button></p>
+              <label for="lp-timing">希望時期 <span class="lp-required">必須</span><select id="lp-timing" name="timing" required><option value="">選択してください</option><option>1か月以内を希望</option><option>1〜3か月以内</option><option>3か月以降</option><option>相談して決めたい</option></select></label>
+              <input type="hidden" id="lp-budget" name="budget" value="相談して決めたい">
+            </div>
+            <div class="lp-form-honeypot" aria-hidden="true"><label>この欄は入力しないでください<input type="text" name="website_confirm" autocomplete="off" tabindex="-1"></label></div>
+          </fieldset>
+          <p id="lp-form-privacy" class="lp-form-note"><a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>をご確認のうえ送信してください。送信により、相談対応・案件管理と広告効果の確認のための情報利用に同意いただいたものとします。ご相談の送信だけで契約や料金は発生しません。</p>
+          <p class="lp-form-assure">ご相談・お見積もりは無料です。2営業日以内にメールでご返信します。<br>電話番号の入力は不要で、営業のお電話はしません。</p>
+          <p id="lp-form-status" class="lp-form-status" role="status" aria-live="polite" hidden></p>
+          <button class="lp-button light" type="submit" disabled>この内容で相談する</button>
+        </form>
+        <div id="lp-inline-success" class="lp-inline-success" hidden><h3>ご相談を受け付けました。</h3><p>内容を確認し、ご入力のメールアドレスへ担当者からご連絡します。</p><p>2営業日以内にメールでご返信します。届かない場合は、迷惑メールフォルダもご確認ください。</p></div>
+        <noscript><style>.lp-inquiry-form{display:none}</style><p class="lp-contact-hint">フォームの送信にはJavaScriptが必要です。下記メールアドレスからもご相談いただけます。</p></noscript>
+        <p class="lp-email-address">メールでのご相談：<a id="lp-email" href="mailto:m.komatsu@dosen-lab.co.jp" data-position="contact">m.komatsu@dosen-lab.co.jp</a></p>
+      </section></main>
+<script src="lp-lead-config.js" defer></script>
+<script src="lp-lead-tracking.js?v=consult30" defer></script>
+<script src="lp-attribution.js?v=20261112" defer></script>
+<script src="lp-prefill.js?v=20261225" defer></script>
+<script src="lp-form.js?v=consult30" defer></script>
+<script>
+(()=>{
+const kind=document.getElementById('creative-kind'),mail=document.getElementById('lp-email');
+const prices={video:'49,800円（税別）／税込54,780円。1商材の縦型動画3案と静止画3枚。BGM・ナレーションは別途ご相談ください。',cm:'CM制作は個別見積もりです。秒数・音声・掲載先をお知らせください。',image:'画像の枚数・用途に合わせてお見積もりします。',youtube:'運営のご希望とチャンネルの状況をお知らせください。'};
+if(!document.referrer || new URL(document.referrer).origin!==location.origin || !['/','/index.html'].includes(new URL(document.referrer).pathname)){
+ try{sessionStorage.removeItem('dosen_inquiry_prefill_v1')}catch{}
+}
+const query=new URLSearchParams(location.search).get('service');
+if(Object.prototype.hasOwnProperty.call(prices,query))kind.value=query;
+function sync(){
+ document.body.dataset.creative=kind.value;
+ document.getElementById('estimate').textContent=prices[kind.value];
+ mail.href='mailto:m.komatsu@dosen-lab.co.jp?subject='+encodeURIComponent(kind.selectedOptions[0].textContent+'の相談');
+}
+sync();kind.addEventListener('input',sync);window.addEventListener('pageshow',sync);
+mail.addEventListener('click',()=>window.DosenLeadTracking?.event('email_click'));
+})();
+</script></body></html>

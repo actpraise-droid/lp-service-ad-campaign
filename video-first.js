@@ -16,7 +16,7 @@
     'edit-b': {title:'パターンB・つくる場面から', subtitle:'その一杯に、目がとまる。', stock:true, description:'豆の質感とバリスタの手元を近くから。抽出の瞬間までを追います。'},
     'edit-c': {title:'パターンC・使う場面から', subtitle:'次の休憩は、コーヒーに。', stock:true, description:'クロワッサンとコーヒーを並べ、朝のひと休みを提案します。'},
   };
-  const services={video:'動画・画像制作',lp:'LP制作',both:'動画＋LP制作'};
+  const services={video:'広告動画パック',cm:'CM制作',image:'画像制作',youtube:'YouTube運営',lp:'LP制作',both:'動画＋LP制作'};
   const industries={recruit:'製造・採用',estate:'不動産',cafe:'飲食・カフェ',product:'商品・EC',living:'住宅・リフォーム',beauty:'美容・サロン',school:'スクール・ジム',service:'企業・地域サービス',other:'その他'};
   const materials={ready:'動画がある',planned:'これから撮影する',advice:'何を撮ればよいか相談したい'};
   const industryField=document.getElementById('inquiry-industry');
@@ -38,7 +38,7 @@
   // storage. Nothing is put in the URL or sent to analytics.
   function savePrefill(){
     const lines=[];
-    if(service==='both')lines.push('ご相談内容：'+services.both);
+    if(service==='both'||service==='lp')lines.push('ご相談内容：'+services[service]);
     if(industries[industryField.value])lines.push('業種：'+industries[industryField.value]);
     if(purposeField.value.trim())lines.push('制作したいもの・用途：'+purposeField.value.trim());
     if(service!=='lp'&&materials[materialsField.value])lines.push('動画素材：'+materials[materialsField.value]);
@@ -49,6 +49,12 @@
     }catch(_){/* The form still opens, just empty. */}
   }
   function updateContact(){
+    const web=document.getElementById('lp-form-contact');
+    if(web){
+      const creative=['video','image','youtube','cm'].includes(service);
+      web.href=creative?'services/creative-contact.html?service='+service:'services/lp-production.html#contact';
+      web.firstChild.nodeValue=(service==='lp'?'LP・漫画LP':services[service])+'の相談フォームへ ';
+    }
     const subject=services[service]+'の相談'+(industries[industryField.value]?'｜'+industries[industryField.value]:'')+(selected&&service!=='lp'?'｜'+cases[selected].title+'の見本について':'');
     document.getElementById('email-contact').href='mailto:m.komatsu@dosen-lab.co.jp?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(inquiryText());
     document.getElementById('contact-selection').textContent='ご相談内容：'+services[service];
@@ -58,9 +64,9 @@
     summary.textContent=selected?'気になった見本：'+cases[selected].title+'「'+cases[selected].subtitle+'」':'';
     document.getElementById('inquiry-materials-wrap').hidden=service==='lp';
   }
-  function chooseService(value){if(!services[value])return;service=value;if(service==='lp')selected=null;updateContact();}
+  function chooseService(value){if(!services[value])return;service=value;if(service==='lp'||service==='image'||service==='youtube')selected=null;updateContact();}
   function chooseIndustry(value){if(!industries[value])return;industryField.value=value;selected=null;updateContact();}
-  function selectConsult(key){if(!cases[key])return;selected=key;service='video';const sector=({cm:'living',salon:'beauty',pizza:'cafe',vanity:'living',shoes:'product'})[key]||key;if(industries[sector])industryField.value=sector;updateContact();}
+  function selectConsult(key){if(!cases[key])return;selected=key;service='cm';const sector=({cm:'living',salon:'beauty',pizza:'cafe',vanity:'living',shoes:'product'})[key]||key;if(industries[sector])industryField.value=sector;updateContact();}
   const reels=Array.from(document.querySelectorAll('.reel'));
   const status=document.getElementById('gallery-status');
   const grid=document.getElementById('reel-grid');
@@ -158,7 +164,8 @@
     if(control.dataset.genre || control.dataset.jump)showGallery('video',control.dataset.genre||control.dataset.jump);
     if(control.tagName==='A'){
       const href=control.getAttribute('href')||'';
-      if(href==='services/lp-production.html#contact')savePrefill();
+      if(href==='services/lp-production.html#contact' && control.id!=='lp-form-contact')chooseService('lp');
+      if(control.id==='lp-form-contact'||href==='services/lp-production.html#contact')savePrefill();
       const name=control.dataset.analyticsEvent||(href==='#contact'?'contact_click':null);
       if(name){
         // The email body can contain customer-entered information; keep it out of analytics.
